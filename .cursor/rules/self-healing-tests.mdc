@@ -1,0 +1,8 @@
+---
+description: Guidance for Cursor agents repairing failing tests.
+globs:
+  - "**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,yml,yaml}"
+alwaysApply: false
+---
+
+When repairing tests, preserve the value of the test signal. Prefer product fixes over weakened assertions, avoid skipping tests, and keep changes small enough for a human reviewer to reason about quickly.

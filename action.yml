@@ -1,0 +1,59 @@
+name: Cursor Self-Healing Tests
+description: Repair failing tests with the Cursor TypeScript SDK.
+
+inputs:
+  cursor-api-key:
+    description: Cursor API key.
+    required: true
+  model:
+    description: Cursor model id.
+    required: false
+    default: composer-2
+  log-file:
+    description: Test log file relative to the target repository.
+    required: false
+    default: .cursor-test.log
+  report:
+    description: Comma-separated report paths relative to the target repository.
+    required: false
+    default: test-results,playwright-report,coverage
+  test-command:
+    description: Command Cursor should use for verification.
+    required: false
+    default: npm test
+  dry-run:
+    description: Analyze without editing files.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Install action dependencies
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm install
+
+    - name: Build action
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm run build
+
+    - name: Run Cursor self-healing agent
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        CURSOR_API_KEY: ${{ inputs.cursor-api-key }}
+        CURSOR_MODEL: ${{ inputs.model }}
+        TEST_COMMAND: ${{ inputs.test-command }}
+      run: |
+        DRY_RUN_FLAG=""
+        if [ "${{ inputs.dry-run }}" = "true" ]; then
+          DRY_RUN_FLAG="--dry-run"
+        fi
+
+        node "${{ github.action_path }}/dist/cli.js" heal \
+          --log-file "${{ inputs.log-file }}" \
+          --report "${{ inputs.report }}" \
+          --test-command "${{ inputs.test-command }}" \
+          $DRY_RUN_FLAG

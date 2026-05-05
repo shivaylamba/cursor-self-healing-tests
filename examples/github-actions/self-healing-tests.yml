@@ -1,0 +1,71 @@
+name: Self-healing tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run tests
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee .cursor-test.log
+
+      - name: Ask Cursor to repair the failure
+        if: steps.tests.outcome == 'failure'
+        uses: your-org/cursor-self-healing-tests@v1
+        with:
+          cursor-api-key: ${{ secrets.CURSOR_API_KEY }}
+          model: composer-2
+          log-file: .cursor-test.log
+          report: test-results,playwright-report,coverage
+          test-command: npm test
+
+      - name: Detect Cursor changes
+        if: steps.tests.outcome == 'failure'
+        id: changes
+        shell: bash
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create repair pull request
+        if: steps.tests.outcome == 'failure' && steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: cursor/self-heal-${{ github.run_id }}
+          title: "test: self-heal failing tests"
+          commit-message: "test: self-heal failing tests"
+          body-path: .cursor-healer/result.md
+          labels: |
+            cursor-sdk
+            self-healing-tests
+
+      - name: Fail original run when tests failed
+        if: steps.tests.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor SDK Authentication Models and Parameters</title>
+  <desc id="desc">Infographic showing API key, model selection, and model parameters for the Cursor SDK.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset=".55" stop-color="#07111f"/><stop offset="1" stop-color="#1a1207"/></linearGradient>
+    <style>
+      .title{font:800 64px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 32px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 22px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:700 18px Inter,Arial,sans-serif;fill:#94a3b8}
+      .code{font:650 24px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#dbeafe}
+      .kw{fill:#67e8f9}.str{fill:#bef264}.fn{fill:#fbbf24}.mut{fill:#c4b5fd}
+      .card{fill:#0e1726;stroke:#334155;stroke-width:2}
+      .key{fill:#082f49;stroke:#38bdf8;stroke-width:2}
+      .model{fill:#1b1430;stroke:#a78bfa;stroke-width:2}
+      .param{fill:#25160b;stroke:#f59e0b;stroke-width:2}
+      .arrow{stroke:#7dd3fc;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="115" class="title">Auth, Models, Parameters</text>
+  <text x="114" y="162" class="subtitle">Before an agent can work, your script chooses identity, model, and per-run behavior.</text>
+
+  <rect x="120" y="280" width="420" height="500" rx="10" class="key"/>
+  <text x="170" y="350" class="label">1. API key</text>
+  <text x="170" y="410" class="small">Stored as a secret</text>
+  <text x="170" y="446" class="small">Injected by CI</text>
+  <text x="170" y="482" class="small">Never hard-coded</text>
+  <rect x="170" y="560" width="310" height="70" rx="8" fill="#08111f" stroke="#38bdf8"/>
+  <text x="200" y="604" class="code">CURSOR_API_KEY</text>
+
+  <rect x="750" y="280" width="420" height="500" rx="10" class="model"/>
+  <text x="800" y="350" class="label">2. Model</text>
+  <text x="800" y="410" class="small">Composer-style agent model</text>
+  <text x="800" y="446" class="small">Can be set on agent</text>
+  <text x="800" y="482" class="small">Can be overridden per run</text>
+  <rect x="800" y="560" width="310" height="70" rx="8" fill="#08111f" stroke="#a78bfa"/>
+  <text x="830" y="604" class="code">model: { id }</text>
+
+  <rect x="1380" y="280" width="420" height="500" rx="10" class="param"/>
+  <text x="1430" y="350" class="label">3. Params</text>
+  <text x="1430" y="410" class="small">Reasoning effort</text>
+  <text x="1430" y="446" class="small">Model-specific options</text>
+  <text x="1430" y="482" class="small">Discoverable via API</text>
+  <rect x="1430" y="560" width="310" height="70" rx="8" fill="#08111f" stroke="#f59e0b"/>
+  <text x="1460" y="604" class="code">params: [...]</text>
+
+  <path class="arrow" marker-end="url(#arrow)" d="M545 530 H745"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M1175 530 H1375"/>
+
+  <rect x="480" y="855" width="960" height="88" rx="10" class="card"/>
+  <text x="520" y="910" class="code"><tspan class="kw">const</tspan> agent = <tspan class="kw">await</tspan> Agent.<tspan class="fn">create</tspan>({ apiKey, model: { id: <tspan class="str">"composer-2"</tspan> } });</text>
+</svg>

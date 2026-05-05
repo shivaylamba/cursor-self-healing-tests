@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor SDK Integration Patterns</title>
+  <desc id="desc">Infographic showing where Cursor SDK agents can be embedded: CLI, GitHub Actions, webhook service, scheduled jobs, and internal tools.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".5" stop-color="#111827"/><stop offset="1" stop-color="#081f1a"/></linearGradient>
+    <style>
+      .title{font:800 64px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 30px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 21px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:700 18px Inter,Arial,sans-serif;fill:#94a3b8}
+      .hub{fill:#08111f;stroke:#a3e635;stroke-width:4}
+      .card{fill:#0e1726;stroke:#334155;stroke-width:2}
+      .blue{stroke:#38bdf8}.green{stroke:#22c55e}.orange{stroke:#f59e0b}.purple{stroke:#a78bfa}.red{stroke:#ef4444}
+      .arrow{stroke:#7dd3fc;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="115" class="title">Where the SDK Fits</text>
+  <text x="114" y="162" class="subtitle">Cursor SDK is not only for CI. It is a building block for engineering automation.</text>
+
+  <circle cx="960" cy="535" r="175" class="hub"/>
+  <text x="850" y="520" class="label">Cursor SDK</text>
+  <text x="835" y="565" class="small">programmable agents</text>
+
+  <rect x="160" y="270" width="360" height="140" rx="10" class="card blue"/><text x="205" y="325" class="label">CLI tool</text><text x="205" y="365" class="small">Run agent from terminal</text>
+  <rect x="1400" y="270" width="360" height="140" rx="10" class="card green"/><text x="1445" y="325" class="label">GitHub Actions</text><text x="1445" y="365" class="small">Repair failing workflows</text>
+  <rect x="160" y="640" width="360" height="140" rx="10" class="card orange"/><text x="205" y="695" class="label">Webhook service</text><text x="205" y="735" class="small">React to external events</text>
+  <rect x="1400" y="640" width="360" height="140" rx="10" class="card purple"/><text x="1445" y="695" class="label">Scheduled job</text><text x="1445" y="735" class="small">Nightly repo maintenance</text>
+  <rect x="780" y="830" width="360" height="140" rx="10" class="card red"/><text x="825" y="885" class="label">Internal app</text><text x="825" y="925" class="small">Buttons for team workflows</text>
+
+  <path class="arrow" marker-end="url(#arrow)" d="M525 340 C680 350 750 425 810 475"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M1395 340 C1240 350 1170 425 1110 475"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M525 710 C680 700 750 630 810 590"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M1395 710 C1240 700 1170 630 1110 590"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M960 825 V715"/>
+
+  <rect x="595" y="220" width="730" height="64" rx="8" fill="#0b1220" stroke="#334155"/>
+  <text x="640" y="262" class="small">Trigger can be a command, workflow, webhook, timer, or UI button.</text>
+</svg>

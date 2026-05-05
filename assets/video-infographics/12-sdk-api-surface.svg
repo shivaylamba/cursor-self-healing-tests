@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor SDK API Surface</title>
+  <desc id="desc">Infographic showing the main objects and methods in the Cursor SDK API surface.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#101827"/><stop offset="1" stop-color="#0f1f18"/></linearGradient>
+    <style>
+      .title{font:800 64px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 31px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 22px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:700 18px Inter,Arial,sans-serif;fill:#94a3b8}
+      .code{font:700 23px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#dbeafe}
+      .blue{fill:#082f49;stroke:#38bdf8;stroke-width:2}
+      .purple{fill:#1b1430;stroke:#a78bfa;stroke-width:2}
+      .green{fill:#092016;stroke:#22c55e;stroke-width:2}
+      .orange{fill:#25160b;stroke:#f59e0b;stroke-width:2}
+      .card{fill:#0e1726;stroke:#334155;stroke-width:2}
+      .arrow{stroke:#7dd3fc;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .arrow2{stroke:#34d399;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/></marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="115" class="title">Cursor SDK API Surface</text>
+  <text x="114" y="162" class="subtitle">The mental model: create an agent, send a run, observe messages, then package the result.</text>
+
+  <rect x="120" y="280" width="360" height="500" rx="10" class="purple"/>
+  <text x="170" y="350" class="label">Agent</text>
+  <text x="170" y="410" class="code">Agent.create()</text>
+  <text x="170" y="455" class="code">Agent.prompt()</text>
+  <text x="170" y="500" class="code">Agent.resume()</text>
+  <line x1="170" y1="545" x2="430" y2="545" stroke="#a78bfa" opacity=".55"/>
+  <text x="170" y="600" class="small">Durable container</text>
+  <text x="170" y="636" class="small">Workspace context</text>
+  <text x="170" y="672" class="small">Conversation state</text>
+
+  <rect x="620" y="280" width="360" height="500" rx="10" class="blue"/>
+  <text x="670" y="350" class="label">Run</text>
+  <text x="670" y="410" class="code">run.stream()</text>
+  <text x="670" y="455" class="code">run.wait()</text>
+  <text x="670" y="500" class="code">run.cancel()</text>
+  <text x="670" y="545" class="code">run.conversation()</text>
+  <line x1="670" y1="590" x2="930" y2="590" stroke="#38bdf8" opacity=".55"/>
+  <text x="670" y="645" class="small">One prompt submission</text>
+  <text x="670" y="681" class="small">Status + result</text>
+
+  <rect x="1120" y="280" width="360" height="500" rx="10" class="orange"/>
+  <text x="1170" y="350" class="label">SDKMessage</text>
+  <text x="1170" y="410" class="code">status</text>
+  <text x="1170" y="455" class="code">assistant</text>
+  <text x="1170" y="500" class="code">tool_call</text>
+  <text x="1170" y="545" class="code">thinking</text>
+  <line x1="1170" y1="590" x2="1430" y2="590" stroke="#f59e0b" opacity=".55"/>
+  <text x="1170" y="645" class="small">Normalized events</text>
+  <text x="1170" y="681" class="small">Great for CI logs</text>
+
+  <rect x="1550" y="360" width="250" height="320" rx="10" class="green"/>
+  <text x="1595" y="430" class="label">Result</text>
+  <text x="1595" y="490" class="small">Diff</text>
+  <text x="1595" y="526" class="small">Summary</text>
+  <text x="1595" y="562" class="small">Verification</text>
+  <text x="1595" y="598" class="small">PR body</text>
+
+  <path class="arrow" marker-end="url(#arrow)" d="M485 530 H615"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M985 530 H1115"/>
+  <path class="arrow2" marker-end="url(#arrow2)" d="M1485 520 H1545"/>
+  <rect x="580" y="880" width="760" height="66" rx="8" class="card"/>
+  <text x="630" y="923" class="small">In our action: Agent.create -> agent.send -> run.stream -> result.md -> PR.</text>
+</svg>

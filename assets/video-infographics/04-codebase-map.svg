@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Codebase Map</title>
+  <desc id="desc">Infographic mapping the files in the Cursor self-healing tests project.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#08111f"/><stop offset="1" stop-color="#151724"/></linearGradient>
+    <style>
+      .title{font:800 66px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 28px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 21px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .path{font:800 22px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#a7f3d0}
+      .card{fill:#0e1726;stroke:#334155;stroke-width:2}
+      .entry{fill:#111f31;stroke:#38bdf8;stroke-width:2}
+      .agent{fill:#1b1430;stroke:#a78bfa;stroke-width:2}
+      .git{fill:#092016;stroke:#22c55e;stroke-width:2}
+      .arrow{stroke:#7dd3fc;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .arrow2{stroke:#34d399;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/></marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="118" class="title">Code Walkthrough Map</text>
+  <text x="114" y="164" class="subtitle">Use this visual when explaining how the repo is wired together.</text>
+
+  <rect x="110" y="250" width="370" height="560" rx="8" class="entry"/>
+  <text x="150" y="305" class="label">GitHub entry</text>
+  <text x="150" y="360" class="path">action.yml</text>
+  <text x="150" y="396" class="small">Composite action</text>
+  <text x="150" y="432" class="small">Installs deps</text>
+  <text x="150" y="468" class="small">Builds CLI</text>
+  <text x="150" y="504" class="small">Runs heal command</text>
+  <line x1="150" y1="560" x2="440" y2="560" stroke="#38bdf8" stroke-width="2" opacity=".55"/>
+  <text x="150" y="612" class="path">examples/github-actions</text>
+  <text x="150" y="648" class="small">Test failure trigger</text>
+  <text x="150" y="684" class="small">Create pull request</text>
+
+  <rect x="620" y="230" width="680" height="620" rx="8" class="card"/>
+  <text x="660" y="285" class="label">CLI orchestration</text>
+  <rect x="680" y="330" width="240" height="92" rx="8" class="card"/><text x="710" y="368" class="path">src/cli.ts</text><text x="710" y="398" class="small">heal / server commands</text>
+  <rect x="1000" y="330" width="240" height="92" rx="8" class="card"/><text x="1030" y="368" class="path">args.ts</text><text x="1030" y="398" class="small">simple flags parser</text>
+  <rect x="680" y="485" width="240" height="92" rx="8" class="card"/><text x="710" y="523" class="path">heal.ts</text><text x="710" y="553" class="small">build options, run agent</text>
+  <rect x="1000" y="485" width="240" height="92" rx="8" class="card"/><text x="1030" y="523" class="path">failure-context.ts</text><text x="1030" y="553" class="small">logs + GitHub metadata</text>
+  <rect x="680" y="640" width="240" height="92" rx="8" class="agent"/><text x="710" y="678" class="path">prompt.ts</text><text x="710" y="708" class="small">QA repair brief</text>
+  <rect x="1000" y="640" width="240" height="92" rx="8" class="agent"/><text x="1030" y="678" class="path">cursor-runner.ts</text><text x="1030" y="708" class="small">Cursor SDK call</text>
+  <path class="arrow" marker-end="url(#arrow)" d="M920 376 H995"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M800 423 V480"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M920 531 H995"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M800 578 V635"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M920 686 H995"/>
+
+  <rect x="1440" y="250" width="370" height="560" rx="8" class="git"/>
+  <text x="1480" y="305" class="label">Review output</text>
+  <text x="1480" y="360" class="path">.cursor-healer/result.md</text>
+  <text x="1480" y="396" class="small">Root cause</text>
+  <text x="1480" y="432" class="small">Files changed</text>
+  <text x="1480" y="468" class="small">Verification results</text>
+  <line x1="1480" y1="525" x2="1770" y2="525" stroke="#22c55e" stroke-width="2" opacity=".55"/>
+  <text x="1480" y="585" class="path">Pull request</text>
+  <text x="1480" y="621" class="small">Only human-reviewed</text>
+  <text x="1480" y="657" class="small">No auto-merge</text>
+
+  <path class="arrow" marker-end="url(#arrow)" d="M480 530 H615"/>
+  <path class="arrow2" marker-end="url(#arrow2)" d="M1300 686 C1370 686 1370 530 1435 530"/>
+  <rect x="710" y="910" width="500" height="66" rx="8" fill="#0b1220" stroke="#334155"/>
+  <text x="748" y="952" class="small">Narration path: Action -> CLI -> Context -> Prompt -> SDK -> PR</text>
+</svg>

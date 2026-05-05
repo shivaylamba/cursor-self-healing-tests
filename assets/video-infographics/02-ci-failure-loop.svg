@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">CI Failure Loop</title>
+  <desc id="desc">Infographic comparing the manual CI failure loop with the automated Cursor SDK repair loop.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#120b16"/>
+      <stop offset=".48" stop-color="#101827"/>
+      <stop offset="1" stop-color="#071a16"/>
+    </linearGradient>
+    <style>
+      .title{font:800 68px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 30px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .section{font:800 42px Inter,Arial,sans-serif;fill:#f8fafc}
+      .label{font:800 28px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 22px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .bad{fill:#2a1218;stroke:#ef4444;stroke-width:2}
+      .good{fill:#0b2018;stroke:#22c55e;stroke-width:2}
+      .neutral{fill:#101827;stroke:#334155;stroke-width:2}
+      .arrowBad{stroke:#f87171;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .arrowGood{stroke:#34d399;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="badArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#f87171"/></marker>
+    <marker id="goodArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="120" y="120" class="title">The CI Failure Loop</text>
+  <text x="124" y="168" class="subtitle">The problem is not just a red build. It is the repetitive human loop after the red build.</text>
+
+  <rect x="120" y="250" width="790" height="700" rx="10" fill="#0c111d" stroke="#7f1d1d" stroke-width="2"/>
+  <text x="170" y="325" class="section">Before: manual repair</text>
+  <g transform="translate(190 390)">
+    <rect class="bad" x="0" y="0" width="240" height="100" rx="8"/><text class="label" x="28" y="44">Tests fail</text><text class="small" x="28" y="76">CI goes red</text>
+    <rect class="neutral" x="360" y="0" width="240" height="100" rx="8"/><text class="label" x="388" y="44">Read logs</text><text class="small" x="388" y="76">Find signal</text>
+    <rect class="neutral" x="360" y="190" width="240" height="100" rx="8"/><text class="label" x="388" y="234">Reproduce</text><text class="small" x="388" y="266">Run locally</text>
+    <rect class="neutral" x="0" y="190" width="240" height="100" rx="8"/><text class="label" x="28" y="234">Patch</text><text class="small" x="28" y="266">Edit code</text>
+    <rect class="neutral" x="0" y="380" width="240" height="100" rx="8"/><text class="label" x="28" y="424">Push PR</text><text class="small" x="28" y="456">Wait again</text>
+    <path class="arrowBad" marker-end="url(#badArrow)" d="M245 50 H355"/>
+    <path class="arrowBad" marker-end="url(#badArrow)" d="M480 105 V185"/>
+    <path class="arrowBad" marker-end="url(#badArrow)" d="M355 240 H245"/>
+    <path class="arrowBad" marker-end="url(#badArrow)" d="M120 295 V375"/>
+  </g>
+  <rect x="170" y="850" width="690" height="54" rx="8" fill="#1f1218" stroke="#ef4444" opacity=".85"/>
+  <text x="202" y="886" class="small">Slow, repetitive, easy to delay, painful in large teams.</text>
+
+  <rect x="1010" y="250" width="790" height="700" rx="10" fill="#07140f" stroke="#14532d" stroke-width="2"/>
+  <text x="1060" y="325" class="section">After: self-healing proposal</text>
+  <g transform="translate(1080 415)">
+    <rect class="bad" x="0" y="0" width="210" height="95" rx="8"/><text class="label" x="24" y="41">Fail</text><text class="small" x="24" y="72">Log captured</text>
+    <rect class="good" x="280" y="0" width="230" height="95" rx="8"/><text class="label" x="304" y="41">Analyze</text><text class="small" x="304" y="72">Cursor agent</text>
+    <rect class="good" x="580" y="0" width="210" height="95" rx="8"/><text class="label" x="604" y="41">Fix</text><text class="small" x="604" y="72">Minimal diff</text>
+    <rect class="good" x="280" y="210" width="230" height="95" rx="8"/><text class="label" x="304" y="251">Verify</text><text class="small" x="304" y="282">Run test</text>
+    <rect class="good" x="580" y="210" width="210" height="95" rx="8"/><text class="label" x="604" y="251">PR</text><text class="small" x="604" y="282">Reviewable</text>
+    <path class="arrowGood" marker-end="url(#goodArrow)" d="M215 47 H275"/>
+    <path class="arrowGood" marker-end="url(#goodArrow)" d="M515 47 H575"/>
+    <path class="arrowGood" marker-end="url(#goodArrow)" d="M685 100 C675 170 560 210 515 250"/>
+    <path class="arrowGood" marker-end="url(#goodArrow)" d="M515 257 H575"/>
+  </g>
+  <rect x="1060" y="850" width="690" height="54" rx="8" fill="#092016" stroke="#22c55e" opacity=".85"/>
+  <text x="1092" y="886" class="small">CI brings the first draft of the fix to the reviewer.</text>
+</svg>

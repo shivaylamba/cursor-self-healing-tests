@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor SDK Runtime Modes</title>
+  <desc id="desc">Infographic comparing Cursor SDK local and cloud runtime modes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#102018"/></linearGradient>
+    <style>
+      .title{font:800 66px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 34px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 24px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:700 18px Inter,Arial,sans-serif;fill:#94a3b8}
+      .local{fill:#0b1d31;stroke:#38bdf8;stroke-width:3}
+      .cloud{fill:#092016;stroke:#22c55e;stroke-width:3}
+      .card{fill:#0e1726;stroke:#334155;stroke-width:2}
+      .arrow{stroke:#7dd3fc;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .arrow2{stroke:#34d399;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/></marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="118" class="title">Two Runtime Modes</text>
+  <text x="114" y="164" class="subtitle">Same Cursor SDK shape. Different execution environment.</text>
+
+  <rect x="135" y="255" width="760" height="610" rx="10" class="local"/>
+  <text x="190" y="330" class="label">Local Agent</text>
+  <text x="190" y="380" class="small">Best for CI against an existing checkout</text>
+  <rect x="205" y="455" width="250" height="110" rx="8" class="card"/><text x="240" y="505" class="small">GitHub runner</text><text x="240" y="538" class="tiny">repo already checked out</text>
+  <rect x="535" y="455" width="250" height="110" rx="8" class="card"/><text x="570" y="505" class="small">Cursor SDK</text><text x="570" y="538" class="tiny">local: cwd</text>
+  <rect x="370" y="650" width="250" height="110" rx="8" class="card"/><text x="405" y="700" class="small">Edits files</text><text x="405" y="733" class="tiny">then runs tests</text>
+  <path class="arrow" marker-end="url(#arrow)" d="M460 510 H530"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M660 568 C650 625 590 640 555 648"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M370 705 C300 680 280 600 310 570"/>
+  <text x="205" y="815" class="tiny">Use this in the demo: deterministic PR step after Cursor edits.</text>
+
+  <rect x="1025" y="255" width="760" height="610" rx="10" class="cloud"/>
+  <text x="1080" y="330" class="label">Cloud Agent</text>
+  <text x="1080" y="380" class="small">Best when the caller does not host the repo runtime</text>
+  <rect x="1095" y="455" width="250" height="110" rx="8" class="card"/><text x="1130" y="505" class="small">API request</text><text x="1130" y="538" class="tiny">repo URL + ref</text>
+  <rect x="1425" y="455" width="250" height="110" rx="8" class="card"/><text x="1460" y="505" class="small">Cursor VM</text><text x="1460" y="538" class="tiny">repo cloned remotely</text>
+  <rect x="1260" y="650" width="250" height="110" rx="8" class="card"/><text x="1295" y="700" class="small">Branch / PR</text><text x="1295" y="733" class="tiny">can be automatic</text>
+  <path class="arrow2" marker-end="url(#arrow2)" d="M1350 510 H1420"/>
+  <path class="arrow2" marker-end="url(#arrow2)" d="M1550 568 C1540 625 1480 640 1445 648"/>
+  <path class="arrow2" marker-end="url(#arrow2)" d="M1260 705 C1190 680 1170 600 1200 570"/>
+  <text x="1095" y="815" class="tiny">Use this for webhook/server mode or remote repair services.</text>
+
+  <rect x="662" y="910" width="596" height="66" rx="8" fill="#0b1220" stroke="#334155"/>
+  <text x="705" y="952" class="small">In this video: local mode for GitHub Actions, cloud mode as the next step.</text>
+</svg>

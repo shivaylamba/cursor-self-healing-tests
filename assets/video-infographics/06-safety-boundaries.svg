@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Safety Boundaries</title>
+  <desc id="desc">Infographic showing safety boundaries for AI self-healing test automation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#071a16"/></linearGradient>
+    <style>
+      .title{font:800 66px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 30px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 23px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:700 18px Inter,Arial,sans-serif;fill:#94a3b8}
+      .yes{fill:#092016;stroke:#22c55e;stroke-width:2}
+      .no{fill:#2a1218;stroke:#ef4444;stroke-width:2}
+      .review{fill:#25160b;stroke:#f59e0b;stroke-width:2}
+      .card{fill:#0e1726;stroke:#334155;stroke-width:2}
+      .arrow{stroke:#34d399;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="118" class="title">Safety Boundaries</text>
+  <text x="114" y="164" class="subtitle">Self-healing should create reviewable fixes, not silent production changes.</text>
+
+  <rect x="115" y="255" width="500" height="625" rx="10" class="yes"/>
+  <text x="165" y="330" class="label">Cursor is allowed to</text>
+  <g transform="translate(165 390)">
+    <rect x="0" y="0" width="400" height="60" rx="8" class="card"/><text x="28" y="39" class="small">Read failure logs</text>
+    <rect x="0" y="90" width="400" height="60" rx="8" class="card"/><text x="28" y="129" class="small">Inspect source and tests</text>
+    <rect x="0" y="180" width="400" height="60" rx="8" class="card"/><text x="28" y="219" class="small">Make a minimal patch</text>
+    <rect x="0" y="270" width="400" height="60" rx="8" class="card"/><text x="28" y="309" class="small">Run verification</text>
+    <rect x="0" y="360" width="400" height="60" rx="8" class="card"/><text x="28" y="399" class="small">Write a repair summary</text>
+  </g>
+
+  <rect x="710" y="255" width="500" height="625" rx="10" class="no"/>
+  <text x="760" y="330" class="label">Cursor must not</text>
+  <g transform="translate(760 390)">
+    <rect x="0" y="0" width="400" height="60" rx="8" class="card"/><text x="28" y="39" class="small">Skip failing tests</text>
+    <rect x="0" y="90" width="400" height="60" rx="8" class="card"/><text x="28" y="129" class="small">Weaken assertions</text>
+    <rect x="0" y="180" width="400" height="60" rx="8" class="card"/><text x="28" y="219" class="small">Hide bugs with retries</text>
+    <rect x="0" y="270" width="400" height="60" rx="8" class="card"/><text x="28" y="309" class="small">Push or merge code</text>
+    <rect x="0" y="360" width="400" height="60" rx="8" class="card"/><text x="28" y="399" class="small">Call GitHub APIs</text>
+  </g>
+
+  <rect x="1305" y="255" width="500" height="625" rx="10" class="review"/>
+  <text x="1355" y="330" class="label">GitHub Actions owns</text>
+  <g transform="translate(1355 390)">
+    <rect x="0" y="0" width="400" height="60" rx="8" class="card"/><text x="28" y="39" class="small">Branch creation</text>
+    <rect x="0" y="90" width="400" height="60" rx="8" class="card"/><text x="28" y="129" class="small">Commit metadata</text>
+    <rect x="0" y="180" width="400" height="60" rx="8" class="card"/><text x="28" y="219" class="small">Pull request creation</text>
+    <rect x="0" y="270" width="400" height="60" rx="8" class="card"/><text x="28" y="309" class="small">Labels and body</text>
+    <rect x="0" y="360" width="400" height="60" rx="8" class="card"/><text x="28" y="399" class="small">Human review gate</text>
+  </g>
+
+  <path class="arrow" marker-end="url(#arrow)" d="M590 920 C760 990 1160 990 1330 920"/>
+  <text x="650" y="1002" class="small">Design principle: agent proposes, workflow packages, human approves.</text>
+</svg>

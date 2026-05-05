@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor SDK Mental Model</title>
+  <desc id="desc">Architecture diagram showing Cursor IDE, Cursor SDK, local runtime, cloud runtime, and automation surfaces.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.52" stop-color="#101827"/>
+      <stop offset="1" stop-color="#172033"/>
+    </linearGradient>
+    <linearGradient id="hub" x1="0" x2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a3e635"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feColorMatrix in="blur" values="0 0 0 0 0.12 0 0 0 0 0.82 0 0 0 0 0.92 0 0 0 .55 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .title{font:800 70px Inter,Arial,sans-serif;fill:#f8fafc;letter-spacing:0}
+      .subtitle{font:500 30px Inter,Arial,sans-serif;fill:#b8c4d8}
+      .label{font:800 32px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 24px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:600 20px Inter,Arial,sans-serif;fill:#94a3b8}
+      .card{fill:#0f1a2b;stroke:#334155;stroke-width:2}
+      .card2{fill:#111f31;stroke:#3b82f6;stroke-width:2}
+      .arrow{stroke:#7dd3fc;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .mutedArrow{stroke:#64748b;stroke-width:4;fill:none;stroke-linecap:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arrowMuted" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="260" cy="190" r="150" fill="#0ea5e9" opacity=".10"/>
+  <circle cx="1660" cy="850" r="230" fill="#a3e635" opacity=".08"/>
+
+  <text x="120" y="120" class="title">Cursor SDK Mental Model</text>
+  <text x="124" y="168" class="subtitle">Cursor is no longer only an editor. It becomes an agent you can call from code.</text>
+
+  <rect x="120" y="300" width="410" height="230" rx="8" class="card"/>
+  <text x="170" y="370" class="label">Cursor IDE</text>
+  <text x="170" y="418" class="small">Human-triggered</text>
+  <text x="170" y="454" class="small">Interactive chat</text>
+  <text x="170" y="490" class="small">You guide the session</text>
+  <path d="M170 330 h76 m-76 20 h130 m-130 20 h96" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+
+  <rect x="120" y="620" width="410" height="230" rx="8" class="card"/>
+  <text x="170" y="690" class="label">Automation</text>
+  <text x="170" y="738" class="small">GitHub Actions</text>
+  <text x="170" y="774" class="small">Webhooks</text>
+  <text x="170" y="810" class="small">Scheduled jobs</text>
+  <circle cx="462" cy="692" r="28" fill="#22c55e" opacity=".85"/>
+  <path d="M450 692 l9 9 l18 -22" stroke="#052e16" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="740" y="390" width="440" height="310" rx="12" fill="url(#hub)" filter="url(#glow)"/>
+  <rect x="760" y="410" width="400" height="270" rx="8" fill="#08111f" opacity=".88"/>
+  <text x="825" y="512" class="title" style="font-size:54px">Cursor SDK</text>
+  <text x="825" y="568" class="small">TypeScript API</text>
+  <text x="825" y="604" class="small">Creates agents</text>
+  <text x="825" y="640" class="small">Streams work</text>
+
+  <rect x="1390" y="300" width="410" height="230" rx="8" class="card2"/>
+  <text x="1440" y="370" class="label">Local Runtime</text>
+  <text x="1440" y="418" class="small">Runs in CI checkout</text>
+  <text x="1440" y="454" class="small">Reads and edits files</text>
+  <text x="1440" y="490" class="small">Runs tests locally</text>
+  <path d="M1700 360 h54 v92 h-54 z" fill="#38bdf8" opacity=".25" stroke="#7dd3fc" stroke-width="3"/>
+
+  <rect x="1390" y="620" width="410" height="230" rx="8" class="card2"/>
+  <text x="1440" y="690" class="label">Cloud Runtime</text>
+  <text x="1440" y="738" class="small">Cursor-hosted VM</text>
+  <text x="1440" y="774" class="small">Repo cloned remotely</text>
+  <text x="1440" y="810" class="small">Can auto-create PRs</text>
+  <path d="M1700 725 c26 -46 104 -28 108 28 c38 6 58 54 32 84 h-152 c-38 -34 -14 -98 38 -98 c-2 -5 -4 -9 -6 -14z" fill="#a3e635" opacity=".20" stroke="#bef264" stroke-width="3"/>
+
+  <path class="arrow" marker-end="url(#arrow)" d="M530 415 C640 415 650 505 735 520"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M530 735 C642 735 650 615 735 585"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M1180 505 C1265 460 1295 415 1385 415"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M1180 595 C1265 640 1295 735 1385 735"/>
+
+  <rect x="705" y="840" width="510" height="84" rx="8" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+  <text x="748" y="893" class="small">Same agent capability, now embedded in your systems.</text>
+</svg>

@@ -62,6 +62,10 @@ jobs:
           title: "test: self-heal failing tests"
           commit-message: "test: self-heal failing tests"
           body-path: .cursor-healer/result.md
+          add-paths: |
+            .
+            :!.cursor-healer/**
+            :!.cursor-test.log
           labels: |
             cursor-sdk
             self-healing-tests

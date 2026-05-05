@@ -52,6 +52,8 @@ Add a repository secret:
 gh secret set CURSOR_API_KEY --body "$CURSOR_API_KEY"
 ```
 
+In the target repository's GitHub Actions settings, set workflow permissions to **Read and write permissions** and enable **Allow GitHub Actions to create and approve pull requests**.
+
 The example uses `peter-evans/create-pull-request` for the deterministic PR creation step. Cursor is instructed not to create branches, commit, push, or call GitHub APIs in the local workflow.
 
 ## Webhook Mode

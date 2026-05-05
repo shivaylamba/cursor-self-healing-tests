@@ -46,8 +46,6 @@ The CLI writes:
 
 Copy [`examples/github-actions/self-healing-tests.yml`](examples/github-actions/self-healing-tests.yml) into a target repository as `.github/workflows/self-healing-tests.yml`.
 
-Replace `your-org/cursor-self-healing-tests@v1` with the GitHub location where you publish this action.
-
 Add a repository secret:
 
 ```bash

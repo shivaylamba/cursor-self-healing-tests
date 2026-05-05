@@ -34,7 +34,7 @@ jobs:
 
       - name: Ask Cursor to repair the failure
         if: steps.tests.outcome == 'failure'
-        uses: your-org/cursor-self-healing-tests@v1
+        uses: shivaylamba/cursor-self-healing-tests@v1
         with:
           cursor-api-key: ${{ secrets.CURSOR_API_KEY }}
           model: composer-2

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor SDK Local and Cloud Code</title>
+  <desc id="desc">Infographic comparing local and cloud Cursor SDK configuration with sample TypeScript snippets.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#06121f"/><stop offset="1" stop-color="#0f1f18"/></linearGradient>
+    <style>
+      .title{font:800 64px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 34px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 22px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:700 18px Inter,Arial,sans-serif;fill:#94a3b8}
+      .code{font:600 22px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#dbeafe}
+      .kw{fill:#67e8f9}.str{fill:#bef264}.fn{fill:#fbbf24}.mut{fill:#c4b5fd}
+      .local{fill:#0b1d31;stroke:#38bdf8;stroke-width:3}
+      .cloud{fill:#092016;stroke:#22c55e;stroke-width:3}
+      .card{fill:#08111f;stroke:#334155;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="115" class="title">Same SDK, Two Execution Modes</text>
+  <text x="114" y="162" class="subtitle">Choose local when CI already has the repo. Choose cloud when Cursor should host the workspace.</text>
+
+  <rect x="120" y="245" width="800" height="660" rx="10" class="local"/>
+  <text x="170" y="320" class="label">Local mode</text>
+  <text x="170" y="366" class="small">Used in our GitHub Actions demo</text>
+  <rect x="170" y="430" width="700" height="350" rx="8" class="card"/>
+  <text x="205" y="485" class="code"><tspan class="kw">const</tspan> agent = <tspan class="kw">await</tspan> Agent.<tspan class="fn">create</tspan>({</text>
+  <text x="255" y="530" class="code">apiKey,</text>
+  <text x="255" y="575" class="code">model: { id: <tspan class="str">"composer-2"</tspan> },</text>
+  <text x="255" y="620" class="code">local: {</text>
+  <text x="305" y="665" class="code">cwd: process.<tspan class="fn">cwd</tspan>()</text>
+  <text x="255" y="710" class="code">}</text>
+  <text x="205" y="755" class="code">});</text>
+  <text x="185" y="835" class="tiny">Reads/writes the checked-out repository inside the runner.</text>
+
+  <rect x="1000" y="245" width="800" height="660" rx="10" class="cloud"/>
+  <text x="1050" y="320" class="label">Cloud mode</text>
+  <text x="1050" y="366" class="small">Useful for remote agents and webhook services</text>
+  <rect x="1050" y="430" width="700" height="350" rx="8" class="card"/>
+  <text x="1085" y="485" class="code"><tspan class="kw">const</tspan> agent = <tspan class="kw">await</tspan> Agent.<tspan class="fn">create</tspan>({</text>
+  <text x="1135" y="530" class="code">apiKey,</text>
+  <text x="1135" y="575" class="code">model: { id: <tspan class="str">"composer-2"</tspan> },</text>
+  <text x="1135" y="620" class="code">cloud: {</text>
+  <text x="1185" y="665" class="code">repos: [{ url, startingRef }],</text>
+  <text x="1185" y="710" class="code">autoCreatePR: <tspan class="kw">true</tspan></text>
+  <text x="1135" y="755" class="code">}</text>
+  <text x="1085" y="800" class="code">});</text>
+  <text x="1065" y="835" class="tiny">Cursor clones the repo into a hosted workspace.</text>
+</svg>

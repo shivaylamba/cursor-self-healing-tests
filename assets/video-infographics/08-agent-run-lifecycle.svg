@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Cursor SDK Agent and Run Lifecycle</title>
+  <desc id="desc">Infographic showing the difference between an agent and a run in the Cursor SDK.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#101827"/></linearGradient>
+    <style>
+      .title{font:800 64px Inter,Arial,sans-serif;fill:#f8fafc}
+      .subtitle{font:500 28px Inter,Arial,sans-serif;fill:#b9c6d8}
+      .label{font:800 32px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 22px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:700 18px Inter,Arial,sans-serif;fill:#94a3b8}
+      .code{font:600 24px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#dbeafe}
+      .kw{fill:#67e8f9}.str{fill:#bef264}.fn{fill:#fbbf24}.mut{fill:#c4b5fd}
+      .agent{fill:#111827;stroke:#a78bfa;stroke-width:3}
+      .run{fill:#082f49;stroke:#38bdf8;stroke-width:2}
+      .done{fill:#092016;stroke:#22c55e;stroke-width:2}
+      .arrow{stroke:#7dd3fc;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .arrow2{stroke:#34d399;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/></marker>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <text x="110" y="115" class="title">Agent vs Run</text>
+  <text x="114" y="162" class="subtitle">An agent keeps context. Each prompt creates a run with its own stream and result.</text>
+
+  <rect x="145" y="300" width="430" height="420" rx="14" class="agent"/>
+  <text x="205" y="380" class="label">SDKAgent</text>
+  <text x="205" y="435" class="small">Conversation memory</text>
+  <text x="205" y="475" class="small">Workspace config</text>
+  <text x="205" y="515" class="small">Model selection</text>
+  <text x="205" y="555" class="small">Survives multiple prompts</text>
+  <rect x="205" y="615" width="300" height="60" rx="8" fill="#1b1430" stroke="#c4b5fd"/>
+  <text x="235" y="654" class="code">agent.agentId</text>
+
+  <rect x="745" y="260" width="360" height="160" rx="10" class="run"/>
+  <text x="795" y="330" class="label">Run 1</text>
+  <text x="795" y="374" class="small">Analyze failure</text>
+  <rect x="745" y="500" width="360" height="160" rx="10" class="run"/>
+  <text x="795" y="570" class="label">Run 2</text>
+  <text x="795" y="614" class="small">Apply fix</text>
+  <rect x="745" y="740" width="360" height="160" rx="10" class="done"/>
+  <text x="795" y="810" class="label">Run 3</text>
+  <text x="795" y="854" class="small">Summarize result</text>
+
+  <rect x="1265" y="300" width="510" height="420" rx="10" fill="#08111f" stroke="#334155" stroke-width="2"/>
+  <text x="1310" y="370" class="label">Code shape</text>
+  <text x="1310" y="450" class="code"><tspan class="kw">const</tspan> run = <tspan class="kw">await</tspan> agent.<tspan class="fn">send</tspan>(</text>
+  <text x="1360" y="492" class="code"><tspan class="str">"Fix the failing test"</tspan></text>
+  <text x="1310" y="534" class="code">);</text>
+  <text x="1310" y="610" class="code"><tspan class="kw">await</tspan> run.<tspan class="fn">wait</tspan>();</text>
+  <text x="1310" y="665" class="tiny">Run = one prompt submission</text>
+
+  <path class="arrow" marker-end="url(#arrow)" d="M580 390 C640 330 675 330 740 340"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M580 510 C640 565 675 580 740 580"/>
+  <path class="arrow2" marker-end="url(#arrow2)" d="M580 625 C650 810 670 820 740 820"/>
+  <path class="arrow" marker-end="url(#arrow)" d="M1110 580 H1260"/>
+
+  <rect x="620" y="930" width="680" height="62" rx="8" fill="#0e1726" stroke="#334155"/>
+  <text x="662" y="970" class="small">For self-healing: one run receives the failure context and does the repair loop.</text>
+</svg>
